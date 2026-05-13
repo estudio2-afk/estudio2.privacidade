@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Política de Privacidade — Estúdio 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #FF6B2B;
+  --black: #0D0D0D;
+  --gray: #1A1A1A;
+  --white: #FFFFFF;
+}
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('foto.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(13,13,13,0.7) 0%, rgba(13,13,13,0.5) 50%, rgba(13,13,13,0.85) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--gray);
+  border-radius: 28px;
+  padding: 32px 24px 36px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADER */
+.logo-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(255,107,43,0.25);
+}
+.logo-wrap img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.name {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.name span { color: var(--orange); }
+.page-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 22px;
+}
+.divider {
+  width: 48px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--orange), #ff9a6b);
+  margin-bottom: 28px;
+}
+
+/* SECTIONS */
+.section-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+  align-self: flex-start;
+}
+
+.items-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255,107,43,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.dot svg { width: 10px; height: 10px; }
+.item-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ccc;
+  line-height: 1.4;
+}
+.item-text strong {
+  color: var(--white);
+  font-weight: 800;
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 1px;
+}
+
+/* HIGHLIGHT */
+.highlight-box {
+  width: 100%;
+  background: rgba(255,107,43,0.06);
+  border: 1px solid rgba(255,107,43,0.15);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.highlight-icon { font-size: 1.2rem; flex-shrink: 0; }
+.highlight-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #bbb;
+  line-height: 1.5;
+}
+.highlight-text strong { color: var(--orange); font-weight: 800; }
+
+/* HR */
+.hr {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  margin: 4px 0 24px;
+}
+
+/* CONTACT */
+.contact-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #aaa;
+}
+.contact-row svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--orange); }
+.contact-row a { color: var(--orange); text-decoration: none; font-weight: 800; }
+
+/* CTA */
+.btn-whats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 22px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: white;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.25);
+  transition: transform 0.18s ease, filter 0.18s ease;
+  margin-bottom: 16px;
+}
+.btn-whats:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn-whats svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.footer {
+  font-size: 0.7rem;
+  color: #444;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+.footer span { color: var(--orange); }
+
+/* CHECK ICON */
+.check-svg { width: 10px; height: 10px; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- LOGO -->
+  <div class="logo-wrap">
+    <img src="logo.png" alt="Estúdio 2 Marketing" />
+  </div>
+  <div class="name">Estúdio <span>2</span></div>
+  <div class="page-label">Política de Privacidade</div>
+  <div class="divider"></div>
+
+  <!-- QUEM SOMOS -->
+  <div class="section-title">Quem somos</div>
+  <div class="items-list">
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Estúdio 2 Marketing</strong>Agência de marketing digital especializada em negócios locais de Guriri e São Mateus — ES. CNPJ: 62.583.360/0001-10</div>
+    </div>
+  </div>
+  <div class="hr"></div>
+
+  <!-- DADOS COLETADOS -->
+  <div class="section-title">Dados que coletamos</div>
+  <div class="items-list">
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Nome completo</strong>Para identificar e personalizar o atendimento</div>
+    </div>
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Telefone / WhatsApp</strong>Para entrar em contato sobre nossos serviços</div>
+    </div>
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Nome do negócio</strong>Quando informado voluntariamente nos formulários</div>
+    </div>
+  </div>
+  <div class="hr"></div>
+
+  <!-- COMO USAMOS -->
+  <div class="section-title">Como usamos seus dados</div>
+  <div class="items-list">
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Contato comercial</strong>Apresentar nossos serviços e responder solicitações de orçamento</div>
+    </div>
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Atendimento</strong>Suporte e comunicação com clientes ativos</div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="highlight-icon">🔒</div>
+    <div class="highlight-text">
+      <strong>Não vendemos seus dados.</strong> Suas informações ficam restritas à equipe do Estúdio 2 e não são compartilhadas com terceiros para fins comerciais.
+    </div>
+  </div>
+  <div class="hr"></div>
+
+  <!-- SEUS DIREITOS -->
+  <div class="section-title">Seus direitos (LGPD)</div>
+  <div class="items-list">
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Acesso</strong>Solicitar quais dados temos sobre você a qualquer momento</div>
+    </div>
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Exclusão</strong>Solicitar a remoção dos seus dados quando desejar</div>
+    </div>
+    <div class="item">
+      <div class="dot"><svg viewBox="0 0 12 12" fill="none" stroke="#FF6B2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+      <div class="item-text"><strong>Revogação</strong>Cancelar o consentimento de uso dos seus dados a qualquer momento</div>
+    </div>
+  </div>
+  <div class="hr"></div>
+
+  <!-- CONTATO -->
+  <div class="section-title">Fale com a gente</div>
+  <div class="contact-list">
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Guriri, São Mateus — ES
+    </div>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      CNPJ: 62.583.360/0001-10
+    </div>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <a href="https://wa.me/5527995309855" target="_blank" rel="noopener">(27) 99530-9855</a>
+    </div>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <a href="https://instagram.com/estudio2marketing" target="_blank" rel="noopener">@estudio2marketing</a>
+    </div>
+  </div>
+
+  <a class="btn-whats" href="https://wa.me/5527995309855?text=Olá!%20Tenho%20uma%20dúvida%20sobre%20a%20Política%20de%20Privacidade%20do%20Estúdio%202." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.554 4.1 1.523 5.824L.057 23.7a.5.5 0 00.611.638l5.995-1.57A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.9 9.9 0 01-5.031-1.371l-.36-.214-3.732.978.995-3.63-.235-.374A9.862 9.862 0 012.1 12C2.1 6.534 6.534 2.1 12 2.1c5.466 0 9.9 4.434 9.9 9.9 0 5.466-4.434 9.9-9.9 9.9z"/>
+    </svg>
+    Falar pelo WhatsApp
+  </a>
+
+  <div class="footer">
+    Atualizado em maio de 2026 · Lei nº 13.709/2018 (LGPD)<br/>
+    <span>Estúdio 2</span> · Marketing Digital · Guriri & São Mateus
+  </div>
+
+</div>
+</body>
+</html>
